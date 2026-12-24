@@ -386,12 +386,314 @@ body {
   color: var(--accent-amber);
 }
 
-/* ---------- Overlay Container ---------- */
+/* ---------- Overlay Container & Cards ---------- */
 .overlay-root {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 9, 18, 0.7);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.18s ease;
   z-index: 10;
+}
+
+.overlay-root.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(19, 30, 56, 0.96), rgba(9, 15, 29, 0.97));
+  border: 1px solid rgba(56, 242, 255, 0.28);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  text-align: center;
+}
+
+.compact-card {
+  max-width: 390px;
+}
+
+.victory-card {
+  border-color: rgba(52, 245, 168, 0.42);
+}
+
+.gameover-card {
+  border-color: rgba(255, 59, 107, 0.42);
+}
+
+.overlay-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.overlay-title {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-shadow: 0 0 28px rgba(56, 242, 255, 0.32);
+  margin-bottom: 8px;
+}
+
+.overlay-heading {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.overlay-subtitle {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.brief-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(8, 13, 25, 0.72);
+  border: 1px solid rgba(110, 165, 255, 0.16);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.brief-item strong {
+  color: var(--text-primary);
+}
+
+.brief-tag {
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tag-cyan {
+  background: rgba(56, 242, 255, 0.14);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(56, 242, 255, 0.35);
+}
+
+.tag-crimson {
+  background: rgba(255, 59, 107, 0.14);
+  color: #ff8aa8;
+  border: 1px solid rgba(255, 59, 107, 0.38);
+}
+
+.tag-amber {
+  background: rgba(255, 176, 32, 0.14);
+  color: var(--accent-amber);
+  border: 1px solid rgba(255, 176, 32, 0.38);
+}
+
+.result-layout {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0 22px;
+}
+
+.rank-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 116px;
+  border-radius: 14px;
+  border: 2px solid rgba(110, 165, 255, 0.3);
+  background: rgba(8, 13, 25, 0.85);
+}
+
+.rank-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.rank-letter {
+  font-family: var(--font-mono);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.rank-s {
+  border-color: var(--accent-amber);
+  box-shadow: 0 0 26px rgba(255, 176, 32, 0.28);
+}
+
+.rank-s .rank-letter {
+  color: var(--accent-amber);
+}
+
+.rank-a {
+  border-color: var(--accent-emerald);
+}
+
+.rank-a .rank-letter {
+  color: var(--accent-emerald);
+}
+
+.rank-b {
+  border-color: var(--accent-cyan);
+}
+
+.rank-b .rank-letter {
+  color: var(--accent-cyan);
+}
+
+.rank-c {
+  border-color: var(--text-muted);
+}
+
+.rank-c .rank-letter {
+  color: var(--text-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.compact-stats {
+  margin: 12px 0 22px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(8, 13, 25, 0.72);
+  border: 1px solid rgba(110, 165, 255, 0.14);
+}
+
+.stat-box span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.stat-box strong {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.overlay-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.overlay-buttons.stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #27d7ff, #38f2ff);
+  color: #04121f;
+  box-shadow: 0 8px 22px rgba(56, 242, 255, 0.28);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #ff9900, #ffb938);
+  color: #1f1100;
+  box-shadow: 0 8px 22px rgba(255, 176, 32, 0.25);
+}
+
+.btn-secondary {
+  background: rgba(24, 38, 68, 0.96);
+  color: var(--text-primary);
+  border-color: rgba(110, 165, 255, 0.34);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: rgba(142, 163, 199, 0.24);
+}
+
+.overlay-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.meta-dot {
+  opacity: 0.45;
 }
 
 /* ---------- Footer Controls ---------- */
