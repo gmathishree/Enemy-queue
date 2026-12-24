@@ -8,12 +8,74 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <header class="hud-bar" aria-label="Game Status HUD">
+      <div class="hud-group hud-left">
+        <div class="hud-pill level-pill">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level" class="hud-value accent-cyan">1</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">HP</span>
+          <div id="hud-hp" class="hp-pips" aria-label="Player health"></div>
+        </div>
+        <div class="hud-pill dash-pill">
+          <span class="hud-label">DASH</span>
+          <div class="dash-track"><div id="hud-dash-fill" class="dash-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="queue-shell">
+          <span class="hud-label queue-label">ENEMY QUEUE</span>
+          <div id="hud-queue" class="queue-strip" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hud-pill">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-pill combo-pill">
+          <span class="hud-label">SYNC</span>
+          <span id="hud-combo" class="hud-value accent-emerald">x1</span>
+        </div>
+        <div class="hud-pill timer-pill" id="hud-timer-pill">
+          <span class="hud-label">TIME</span>
+          <span id="hud-timer" class="hud-value">75.0</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" class="icon-btn" type="button" title="Mute / Unmute (M)" aria-label="Toggle Mute">SFX</button>
+          <button id="btn-pause" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause Game">II</button>
+          <button id="btn-restart" class="icon-btn restart-btn" type="button" title="Restart Level (R)" aria-label="Restart Level">↺</button>
+        </div>
+      </div>
+    </header>
+
     <main class="stage-wrap">
       <div class="canvas-frame">
         <canvas id="game-canvas" width="1120" height="640" aria-label="Enemy Queue Game Arena"></canvas>
+        <div id="hud-banner" class="hud-banner" aria-live="polite"></div>
+        <div id="overlay-root" class="overlay-root"></div>
       </div>
     </main>
+
+    <footer class="hud-footer">
+      <div class="controls-legend">
+        <span><kbd>WASD</kbd> / <kbd>ARROWS</kbd> Move</span>
+        <span><kbd>MOUSE</kbd> Aim</span>
+        <span><kbd>CLICK</kbd> / <kbd>SPACE</kbd> Fire</span>
+        <span><kbd>SHIFT</kbd> Dash</span>
+        <span><kbd>R</kbd> Restart</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+      <div class="status-legend">
+        <span id="hud-sync-stats" class="sync-stats">SYNC 0 • DESYNC 0</span>
+        <span id="hud-best" class="best-score">BEST 0</span>
+      </div>
+    </footer>
   </div>
+
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/audio.js"></script>
